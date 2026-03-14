@@ -10,23 +10,23 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg0: #0a0c10;
-      --bg1: #0f1219;
-      --bg2: #151923;
-      --bg3: #1c2130;
-      --amber: #F59E0B;
-      --amber-dim: rgba(245, 158, 11, 0.12);
-      --amber-border: rgba(245, 158, 11, 0.25);
-      --green: #10B981;
-      --green-dim: rgba(16, 185, 129, 0.12);
-      --red: #EF4444;
-      --red-dim: rgba(239, 68, 68, 0.12);
-      --blue: #3B82F6;
-      --blue-dim: rgba(59, 130, 246, 0.12);
-      --text1: #F0F4FF;
-      --text2: #8892AA;
-      --text3: #4A5568;
-      --border: rgba(255,255,255,0.06);
+      --bg0: #F7F8FA;
+      --bg1: #FFFFFF;
+      --bg2: #FFFFFF;
+      --bg3: #F0F2F5;
+      --amber: #D97706;
+      --amber-dim: rgba(217, 119, 6, 0.08);
+      --amber-border: rgba(217, 119, 6, 0.2);
+      --green: #059669;
+      --green-dim: rgba(5, 150, 105, 0.08);
+      --red: #DC2626;
+      --red-dim: rgba(220, 38, 38, 0.08);
+      --blue: #2563EB;
+      --blue-dim: rgba(37, 99, 235, 0.08);
+      --text1: #111827;
+      --text2: #4B5563;
+      --text3: #9CA3AF;
+      --border: rgba(0,0,0,0.07);
     }
 
     html { scroll-behavior: smooth; }
@@ -144,6 +144,7 @@
       position: relative;
       overflow: hidden;
       transition: border-color 0.2s;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
     }
 
     .kpi-card:hover { border-color: var(--amber-border); }
@@ -170,11 +171,12 @@
     }
 
     .kpi-value {
-      font-family: 'Syne', sans-serif;
-      font-size: 1.9rem;
-      font-weight: 800;
+      font-family: 'DM Mono', monospace;
+      font-size: 1.85rem;
+      font-weight: 500;
       line-height: 1;
       margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
     }
 
     .kpi-value.amber { color: var(--amber); }
@@ -212,6 +214,7 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 1.5rem;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
     }
 
     .card-header {
@@ -759,7 +762,7 @@
     };
 
     // ── CHARTS ──
-    Chart.defaults.color = '#4A5568';
+    Chart.defaults.color = '#9CA3AF';
     Chart.defaults.font.family = "'DM Mono', monospace";
     Chart.defaults.font.size = 11;
 
@@ -812,22 +815,22 @@
               labels: { boxWidth: 20, padding: 16, color: '#8892AA', font: { size: 11 } }
             },
             tooltip: {
-              backgroundColor: '#151923',
-              borderColor: 'rgba(255,255,255,0.08)',
+              backgroundColor: '#FFFFFF',
+              borderColor: 'rgba(0,0,0,0.1)',
               borderWidth: 1,
-              titleColor: '#F0F4FF',
-              bodyColor: '#8892AA',
+              titleColor: '#111827',
+              bodyColor: '#4B5563',
               padding: 10
             }
           },
           scales: {
             x: {
-              grid: { color: 'rgba(255,255,255,0.04)' },
-              ticks: { color: '#4A5568' }
+              grid: { color: 'rgba(0,0,0,0.05)' },
+              ticks: { color: '#9CA3AF' }
             },
             y: {
-              grid: { color: 'rgba(255,255,255,0.04)' },
-              ticks: { color: '#4A5568' }
+              grid: { color: 'rgba(0,0,0,0.05)' },
+              ticks: { color: '#9CA3AF' }
             }
           }
         }
@@ -859,20 +862,20 @@
           plugins: {
             legend: { display: false },
             tooltip: {
-              backgroundColor: '#151923',
-              borderColor: 'rgba(255,255,255,0.08)',
+              backgroundColor: '#FFFFFF',
+              borderColor: 'rgba(0,0,0,0.1)',
               borderWidth: 1,
-              titleColor: '#F0F4FF',
-              bodyColor: '#8892AA',
+              titleColor: '#111827',
+              bodyColor: '#4B5563',
               padding: 10,
               callbacks: { label: ctx => ` ${ctx.parsed.y}% capacity` }
             }
           },
           scales: {
-            x: { grid: { display: false }, ticks: { color: '#4A5568' } },
+            x: { grid: { display: false }, ticks: { color: '#9CA3AF' } },
             y: {
-              grid: { color: 'rgba(255,255,255,0.04)' },
-              ticks: { color: '#4A5568', callback: v => v + '%' },
+              grid: { color: 'rgba(0,0,0,0.05)' },
+              ticks: { color: '#9CA3AF', callback: v => v + '%' },
               max: 100
             }
           }
